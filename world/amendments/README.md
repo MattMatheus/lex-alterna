@@ -1,10 +1,16 @@
 # World amendments
 
-This folder holds the world's changes to the law. Each amendment is a versioned YAML file. The world view of the law is the baseline with these amendments applied.
+This folder holds the world's changes to the law. Each amendment is a versioned
+**markdown file with YAML frontmatter**. The world view of the law is the
+baseline with these amendments applied (see [docs/GOALS.md](../../docs/GOALS.md)
+for precedence rules).
 
 The baseline in [`corpus/baseline/`](../../corpus/baseline/README.md) is never edited.
 
-## Fields
+## Format
+
+Metadata goes in YAML frontmatter; the markdown body is the new world text
+(empty body for `repeal`).
 
 | Field | Meaning |
 |-------|---------|
@@ -12,15 +18,27 @@ The baseline in [`corpus/baseline/`](../../corpus/baseline/README.md) is never e
 | `title` | Short description. |
 | `targets` | List of provision IDs the amendment acts on. |
 | `operation` | One of `replace`, `insert`, `repeal`. |
-| `text` | The new world text (empty for `repeal`). |
-| `rationale` | Why the world made this change, and what it is meant to test or teach. |
 | `effective_date` | Date the amendment takes effect in the world (YYYY-MM-DD). |
 | `status` | `draft`, `active`, `superseded`, or `example`. |
+| `supersedes` | Optional amendment ID this one replaces. |
+| `example` | Optional; `true` for format demos only. |
+| `rationale` | Why the world made this change (optional if explained in the body). |
 
 ## Versioning
 
-Amendments are append-only. To change an earlier world change, add a new amendment and set the old one's `status` to `superseded`. Record which amendment supersedes which in the knowledge graph with a `supersedes` edge.
+Amendments are append-only. To change an earlier world change, add a new
+amendment, set the old one's `status` to `superseded`, and set the new file's
+`supersedes` to the old `id`. The knowledge graph can also record a
+`supersedes` edge.
 
 ## Example
 
-[`example-negligence-contributory.yaml`](example-negligence-contributory.yaml) is an **example only**. It shows the format by switching the negligence rule from comparative fault to contributory negligence.
+[`example-negligence-contributory.md`](example-negligence-contributory.md) is an
+**example only**. It shows the format by switching the negligence rule from
+comparative fault to contributory negligence.
+
+## Migration from YAML
+
+The scaffold originally used standalone `.yaml` amendment files. New
+amendments should be `.md` with frontmatter. Loaders may still accept legacy
+YAML until none remain; convert any leftover YAML in place when touching them.

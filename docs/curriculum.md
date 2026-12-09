@@ -12,7 +12,7 @@ A rough order for learning US law to an above-layman level. Each module is paire
 
 - [ ] **3. Torts**
   - Intentional torts, negligence (duty, breach, causation, damages), strict liability, and defenses such as comparative fault and contributory negligence.
-  - Experiment: switch from comparative fault to contributory negligence (see `world/amendments/example-negligence-contributory.yaml`).
+  - Experiment: switch from comparative fault to contributory negligence (see `world/amendments/example-negligence-contributory.md`).
 
 - [ ] **4. Contracts basics**
   - Formation (offer, acceptance, consideration), enforceability, breach, and remedies.

@@ -1,8 +1,9 @@
 # Local Postgres with pgvector for Lex Alterna.
-# Start: docker compose up -d
+# Start (laptop / machine with Podman): podman compose up -d
+# Cloud agents have no container runtime — defer DB or use SQLite there.
 services:
   db:
-    image: pgvector/pgvector:pg17
+    image: docker.io/pgvector/pgvector:pg17
     container_name: lexalterna-db
     environment:
       POSTGRES_USER: lexalterna

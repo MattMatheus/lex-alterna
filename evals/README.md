@@ -44,4 +44,4 @@ Every item records its sub-questions (parts) and its possible readings (ambiguit
 
 ## Plan
 
-Start with about 50 hand-written items in torts, then grow the set with each curriculum module.
+Start with about 50 torts items (agents may draft; the user owns gold answers), then grow the set with each curriculum module. First success bar and precedence rules: [`docs/GOALS.md`](../docs/GOALS.md).

@@ -10,8 +10,8 @@ Lex Alterna takes the legal system of the United States, changes the rules, and 
 
 ## Design: baseline plus overlay
 
-- `corpus/baseline/` holds the real law (US Code, eCFR, and later case law), keyed by stable provision IDs such as `usc/18/1111`. It is never edited to reflect the world.
-- `world/amendments/` holds the world's changes as versioned YAML files. Each amendment names the provision IDs it targets and the operation (`replace`, `insert`, or `repeal`).
+- `corpus/baseline/` holds the real law (US Code, eCFR, doctrine summaries, and later case law), keyed by stable provision IDs such as `usc/18/1111` or `doctrine/…`. It is never edited to reflect the world.
+- `world/amendments/` holds the world's changes as versioned **markdown files with YAML frontmatter**. Each amendment names the provision IDs it targets and the operation (`replace`, `insert`, or `repeal`). See [docs/GOALS.md](docs/GOALS.md) for precedence.
 - The **world view** of the law is computed by applying the amendments to the baseline. This gives a clean diff between real law and world law, and that diff is what the retrieval experiments test.
 
 ## Goals
@@ -30,29 +30,32 @@ Each curriculum module (see [`docs/curriculum.md`](docs/curriculum.md)) is paire
 |---|--------|-----------------------------------|
 | 1 | Constitution and federalism | Shift one power between the federal and state governments |
 | 2 | Jurisdiction, standing and civil procedure | Loosen or tighten standing requirements |
-| 3 | Torts | Comparative fault to contributory negligence (see the [example amendment](world/amendments/example-negligence-contributory.yaml)) |
+| 3 | Torts | Comparative fault to contributory negligence (see the [example amendment](world/amendments/example-negligence-contributory.md)) |
 | 4 | Contracts basics | Change a formation or enforceability rule, e.g. consideration |
 | 5 | Criminal law and procedure | Change a mens rea requirement or an exclusionary-rule exception |
 | 6 | Individual rights (1st, 4th, 5th, 14th Amendments) | Change a Fourth Amendment warrant exception |
 | 7 | Administrative law | Change the standard of judicial review of agency action |
 
-Build order for the system:
+Build order for the system (detail and success bar in [`docs/GOALS.md`](docs/GOALS.md)):
 
-1. Write the eval set before the pipeline, starting with about 50 hand-written torts items.
-2. Ingest the baseline (starting with US Code Title 18 and tort-relevant sources).
-3. Stand up the local baseline retriever: Postgres with pgvector, hybrid BM25 plus embeddings, and a reranker.
-4. Add the amendment overlay and measure precedence: does the agent return the world rule?
+1. Write the eval set before the pipeline, starting with about 50 torts items (agents may draft; user owns gold). Include real-vs-world items.
+2. Ingest **torts-first** baseline material: doctrine/common-law sources (Restatement-style public summaries) and case law via CourtListener. **US Code Title 18 is federal criminal law** — ingest it with the criminal module, not as the torts bootstrap.
+3. Stand up the local baseline retriever with **Podman** + Postgres/pgvector; add hybrid BM25, embeddings, and a reranker one layer at a time. Cloud agents: defer DB or use SQLite.
+4. Add the amendment overlay and measure precedence against the first success bar (20 real-vs-world items, ≥80% hits@1 with world text vs no-amendment baseline).
 5. Add the ontology and graph, then decision-model reranking and disambiguation.
 
 ## Layout
 
 ```
 corpus/baseline/     Real public law, keyed by stable provision IDs
-world/amendments/    Versioned world changes (YAML)
+world/amendments/    Versioned world changes (markdown + YAML frontmatter)
 ontology/            Knowledge-graph schema
 evals/               Eval schema and eval items
 data/SOURCES.md      Public data sources
 docs/curriculum.md   Learning modules
+docs/GOALS.md        Goals, near-term focus, success bar
+docs/BOT.md          Bot conventions
+compose.yml          Local Postgres + pgvector (Podman)
 src/lexalterna/      Python package (ingest, retrieve, graph, evals stubs)
 ```
 
