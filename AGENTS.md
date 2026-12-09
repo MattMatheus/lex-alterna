@@ -1,5 +1,7 @@
 # Guidance for coding agents
 
+> **Start here:** read [docs/GOALS.md](docs/GOALS.md) for what this project is for and how we measure progress.
+
 This file is for coding agents (for example Grok Build) working in this repository.
 
 ## What this project is
