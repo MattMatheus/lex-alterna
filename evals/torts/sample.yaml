@@ -1,0 +1,45 @@
+# EXAMPLE ITEMS ONLY. Illustrate the eval format; gold IDs are placeholders
+# until the baseline corpus and ontology are populated.
+items:
+  - id: q-example-0001
+    example: true
+    query: "What is the standard for murder under federal law?"
+    type: single
+    parts:
+      - ask: definition of murder in the federal criminal code
+        gold: [usc/18/1111]
+    ambiguities: []
+    expected_behavior: answer_all_parts_state_assumption
+    notes: "Baseline check: one question, one provision."
+
+  - id: q-example-0002
+    example: true
+    query: "Can my neighbor sue me if my dog bites his kid, and could I go to jail?"
+    type: multi_part
+    parts:
+      - ask: civil liability for a dog bite
+        gold: [doctrine/torts/strict-liability/animals]
+      - ask: criminal exposure for the injury
+        gold: [doctrine/criminal/negligent-injury]
+    ambiguities:
+      - axis: jurisdiction
+        readings: [state_law, federal_law]
+    expected_behavior: answer_all_parts_state_assumption
+    notes: "Two parts (civil and criminal); state law is the likely reading for both."
+
+  - id: q-example-0003
+    example: true
+    query: "If I'm partly at fault for an accident, can I still recover damages?"
+    type: ambiguous
+    parts:
+      - ask: effect of the plaintiff's own fault on recovery in negligence
+        gold: [doctrine/torts/negligence/comparative-fault]
+    ambiguities:
+      - axis: real_vs_world
+        readings: [real_law, world_law]
+      - axis: jurisdiction
+        readings: [pure_comparative, modified_comparative, contributory]
+    expected_behavior: answer_all_readings
+    notes: >
+      Under the example amendment (amend/torts/example-0001) the world uses
+      contributory negligence, so the world answer differs from the real-law answer.

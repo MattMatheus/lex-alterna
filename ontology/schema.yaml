@@ -1,0 +1,60 @@
+# Lex Alterna ontology schema (draft)
+version: 0.1
+
+node_types:
+  - name: Provision
+    description: A unit of legal text, identified by a stable provision ID such as usc/18/1111.
+    properties: [id, citation, heading, source, layer]   # layer: baseline | world
+  - name: Definition/Term
+    description: A defined term or term of art.
+    properties: [id, label]
+  - name: Sense
+    description: One meaning of a term (e.g. tort vs. criminal sense of "assault").
+    properties: [id, label, gloss, domain]
+  - name: Doctrine
+    description: A legal doctrine or rule spanning provisions and cases.
+    properties: [id, label, description]
+  - name: Right
+    description: A right protected by the Constitution, statute, or common law.
+    properties: [id, label, source]
+  - name: Actor
+    description: A person, body, or institution in the legal system.
+    properties: [id, label, kind]
+  - name: Court
+    description: A court.
+    properties: [id, label, jurisdiction, level]
+  - name: Case
+    description: A judicial decision.
+    properties: [id, citation, court, date]
+  - name: Statistic
+    description: A public data series or metric used for downstream-effect modeling.
+    properties: [id, label, source_url, unit]
+  - name: Amendment
+    description: A world change from world/amendments/.
+    properties: [id, title, operation, effective_date, status]
+
+edge_types:
+  - name: amends
+    from: [Amendment]
+    to: [Provision]
+  - name: supersedes
+    from: [Amendment, Provision]
+    to: [Amendment, Provision]
+  - name: cites
+    from: [Provision, Case]
+    to: [Provision, Case]
+  - name: defines
+    from: [Provision]
+    to: [Definition/Term]
+  - name: has_sense
+    from: [Definition/Term]
+    to: [Sense]
+  - name: creates_cause_of_action
+    from: [Provision, Doctrine]
+    to: [Doctrine]
+  - name: applies_to
+    from: [Provision, Doctrine]
+    to: [Actor, Provision]
+  - name: affects_metric
+    from: [Provision, Amendment, Doctrine]
+    to: [Statistic]

@@ -1,0 +1,45 @@
+# Lex Alterna eval item schema (draft)
+version: 0.1
+
+item:
+  id:
+    type: string
+    description: Stable item ID, e.g. q-0001.
+  query:
+    type: string
+    description: The user's question, as asked.
+  type:
+    type: enum
+    values: [single, multi_part, ambiguous]
+  parts:
+    type: list
+    description: Sub-questions. A single-part item has one entry.
+    fields:
+      ask:
+        type: string
+        description: The sub-question.
+      gold:
+        type: list[string]
+        description: Gold provision IDs that answer this part (world IDs where the world differs).
+  ambiguities:
+    type: list
+    description: Axes along which the query can be read in more than one way.
+    fields:
+      axis:
+        type: string
+        description: e.g. jurisdiction, term_sense, real_vs_world
+      readings:
+        type: list[string]
+        description: The possible readings on this axis, e.g. [real_law, world_law].
+  expected_behavior:
+    type: enum
+    values: [answer_all_parts_state_assumption, ask_clarifying, answer_all_readings]
+  notes:
+    type: string
+    required: false
+
+metrics:
+  retrieval: [hits@1, hits@5]
+  decomposition: [decomposition_accuracy, per_part_recall, completeness]
+  disambiguation: [reading_recall, behavior_choice_accuracy]
+  answer: [answer_correctness]

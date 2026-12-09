@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment and secrets
+.env
+.env.*
+
+# Downloaded source data (large; re-download from data/SOURCES.md)
+data/raw/
+data/downloads/
+*.zip
+
+# Local database files
+pgdata/
+*.sqlite
+*.db
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
